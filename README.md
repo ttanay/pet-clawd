@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ttanay/pet-clawd/master/assets/clawd.svg" alt="Clawd with happy eyes and blushing cheeks, surrounded by floating hearts, with the caption purr~" width="560">
+  <img src="assets/clawd.svg" alt="Clawd with happy eyes and blushing cheeks, surrounded by floating hearts, with the caption purr~" width="560">
 </p>
 
 ## Install
