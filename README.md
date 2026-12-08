@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/clawd.svg" alt="Clawd with happy eyes and blushing cheeks, surrounded by floating hearts, with the caption purr~" width="560">
+  <img src="assets/demo.gif" alt="Demo: dragging the mouse over Clawd makes it blush, raise its arms and float hearts" width="720">
 </p>
 
 ## Install
