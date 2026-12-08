@@ -11,8 +11,8 @@ import tty
 
 ORANGE = (215, 119, 87)
 DARK = (30, 20, 18)
-PINK = (255, 143, 177)
-BLUSH = (240, 110, 120)
+HEART = (244, 184, 154)  # #F4B89A soft apricot, a lighter tint of the body orange
+BLUSH = (232, 84, 80)  # #E85450 saturated rose-red: redder and punchier than the body, not darker
 
 # Each grid char is one "pixel" rendered 2 cells wide.
 #   X body, E eye, B blush spot, . empty
@@ -147,11 +147,11 @@ class Clawd:
         elif happy:
             caption = "content ♥"
         if caption:
-            out.append(f"\x1b[{cy + H + 2};{(cols - len(caption)) // 2 + 1}H{fg(PINK)}{caption}\x1b[0m")
+            out.append(f"\x1b[{cy + H + 2};{(cols - len(caption)) // 2 + 1}H{fg(HEART)}{caption}\x1b[0m")
 
         for x, y, age in self.hearts:
             if 0 <= x < cols and 0 <= y < rows:
-                col = mix(PINK, DARK, age / 36)
+                col = mix(HEART, DARK, age / 36)
                 out.append(f"\x1b[{y + 1};{x + 1}H{fg(col)}♥\x1b[0m")
 
         hint = "click & drag on Clawd to pet · q to quit"
