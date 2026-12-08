@@ -5,18 +5,34 @@
 </p>
 
 <p align="center">
-  <img src="assets/clawd.svg" alt="Clawd with happy eyes and blushing cheeks, surrounded by floating hearts, with the caption purr~" width="560">
+  <img src="https://raw.githubusercontent.com/ttanay/pet-clawd/master/assets/clawd.svg" alt="Clawd with happy eyes and blushing cheeks, surrounded by floating hearts, with the caption purr~" width="560">
 </p>
 
-## Quick start
+## Install
+
+With [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv tool install pet-clawd && pet-clawd
+```
+
+Or try it once without installing:
+
+```sh
+uvx pet-clawd
+```
+
+`pipx install pet-clawd` works too.
+
+Then **click and drag on Clawd** to pet it.
+
+### From source
 
 ```sh
 git clone https://github.com/ttanay/pet-clawd.git
 cd pet-clawd
 python3 pet_clawd.py
 ```
-
-Then **click and drag on Clawd** to pet it.
 
 ## What Clawd does
 
@@ -36,7 +52,7 @@ Then **click and drag on Clawd** to pet it.
 
 ## Requirements
 
-- **Python 3.8+**. It uses only the standard library, so there's nothing to install.
+- **Python 3.8+**, with no dependencies (standard library only).
 - **macOS or Linux**. It relies on `termios`, so it won't run in the native Windows console. Use WSL instead.
 - **A terminal with truecolor and SGR mouse reporting.** Most modern terminals have both: GNOME Terminal, Konsole, kitty, WezTerm, Alacritty, iTerm2, and Windows Terminal (through WSL).
 
@@ -51,3 +67,9 @@ Everything is in a single file, [`pet_clawd.py`](pet_clawd.py), with no curses. 
 - draws Clawd from a small pixel grid, where each pixel is two terminal cells coloured with 24-bit ANSI colours;
 - runs a loop at about 20 fps: each drag over Clawd adds "pet energy", which decays over time and controls which reaction you see;
 - restores your terminal when it exits, even after `Ctrl-C`.
+
+## License
+
+The code is released under the [MIT License](https://github.com/ttanay/pet-clawd/blob/master/LICENSE).
+
+Clawd, the Claude logo and the Claude name belong to [Anthropic](https://www.anthropic.com). This is an unofficial fan project, not affiliated with or endorsed by Anthropic, and the MIT License doesn't grant any rights to them.
