@@ -151,8 +151,21 @@ class Clawd:
 
         for x, y, age in self.hearts:
             if 0 <= x < cols and 0 <= y < rows:
-                col = mix(HEART, DARK, age / 36)
-                out.append(f"\x1b[{y + 1};{x + 1}H{fg(col)}♥\x1b[0m")
+                # Over the sprite, keep the pixel's colour behind the heart
+                # instead of punching a hole to the terminal background.
+                under = None
+                r, c = y - oy, (x - ox) // 2
+                if 0 <= r < H and 0 <= x - ox < W:
+                    p = grid[r][c]
+                    if p == "X" or (p == "E" and (happy or self.blink)):
+                        under = ORANGE
+                    elif p == "B":
+                        under = BLUSH
+                    elif p == "E":
+                        under = DARK
+                col = mix(HEART, under or DARK, age / 36)
+                back = bg(under) if under else ""
+                out.append(f"\x1b[{y + 1};{x + 1}H{back}{fg(col)}♥\x1b[0m")
 
         hint = "click & drag on Clawd to pet · q to quit"
         out.append(f"\x1b[{rows};{max(1, (cols - len(hint)) // 2 + 1)}H\x1b[2m{hint}\x1b[0m")
